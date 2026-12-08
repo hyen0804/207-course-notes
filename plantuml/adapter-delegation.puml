@@ -1,0 +1,33 @@
+@startuml
+skinparam dpi 200
+hide empty members
+title Adapter (with Delegation)
+
+class Client
+
+interface Target {
+  +doThis(y : NewInputType) : NewOutputType
+}
+
+class Adapter {
+  -legacy: LegacyComponent
+  +doThis(y : NewInputType) : NewOutputType
+}
+class LegacyComponent {
+  +doThat(x : LegacyInputType) : LegacyOutputType
+}
+
+Client --> Target : uses
+Adapter ..|> Target
+Adapter --> LegacyComponent : delegates
+
+note left of Adapter::doThis
+// translate input as needed
+LegacyInputType x = ...
+// call the legacy method
+LegacyOutputType legacyOutput = legacy.doThat(x)
+// translate output as needed
+NewOutputType output = ...
+return output;
+end note
+@enduml
